@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+@import "leaflet/dist/leaflet.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --color-wine-deep: #2b0505;
+  --color-wine-blood: #800000;
+  --color-wine-bright: #ff3333;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white font-sans;
+  }
+}
+
+@layer components {
+  .wine-text {
+    @apply text-wine-blood;
+  }
+  
+  .submit-btn {
+    @apply w-full py-4 bg-wine-blood text-white font-black uppercase tracking-widest transition-all hover:bg-red-700 active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full p-4 bg-neutral-900 border border-neutral-800 text-white outline-none focus:border-wine-blood focus:bg-neutral-950 transition-all;
+  }
+
+  .card-item {
+    @apply bg-neutral-900 border border-neutral-800 p-6 transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-wine-blood/10 relative overflow-hidden;
+  }
+
+  .card-item::before {
+    content: '';
+    @apply absolute top-0 left-0 w-1 h-full bg-wine-blood;
+  }
+}
+
